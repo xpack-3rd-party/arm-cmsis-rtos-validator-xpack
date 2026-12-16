@@ -193,7 +193,7 @@ dependency with:
 ```cmake
 target_link_libraries(your-target PRIVATE
 
-  xpacks::arm-cmsis-os-validator
+  xpack-3rd-party::arm-cmsis-rtos-validator
 )
 ```
 

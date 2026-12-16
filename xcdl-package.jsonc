@@ -1,0 +1,35 @@
+{
+  "minimumXpmakeRequired": "0.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2022-2026 Liviu Ionescu",
+  "description": "Arm CMSIS Validator",
+  "cdlComponents": [
+    {
+      "id": "xpack-3rd-party.arm-cmsis-rtos-validator",
+      "display": "CMSIS RTOS Validator",
+      "description": "Arm CMSIS RTOS Validator",
+      "publicIncludeFolders": [
+        "Include",
+        "cmsis-plus/include"
+      ],
+      "sourceFiles": [
+        "cmsis-plus/src/main.c",
+        "Source/RV_Framework.c",
+        "Source/cmsis_rv.c",
+        "Source/RV_Signal.c",
+        "Source/RV_Report.c",
+        "Source/RV_Thread.c",
+        "Source/RV_MailQueue.c",
+        "Source/RV_Timer.c",
+        "Source/RV_GenWait.c",
+        "Source/RV_WaitFunc.c",
+        "Source/RV_MemoryPool.c",
+        "Source/RV_MsgQueue.c",
+        "Source/RV_Mutex.c",
+        "Source/RV_Semaphore.c"
+      ],
+      "publicDefines": [],
+      "dependencies": []
+    }
+  ]
+}
