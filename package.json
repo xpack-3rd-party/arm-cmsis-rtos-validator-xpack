@@ -1,6 +1,6 @@
 {
   "name": "@xpack-3rd-party/arm-cmsis-rtos-validator",
-  "version": "1.0.0-5",
+  "version": "1.0.0-6.pre",
   "description": "A source code library with the Arm CMSIS RTOS validator",
   "keywords": [
     "xpack",
