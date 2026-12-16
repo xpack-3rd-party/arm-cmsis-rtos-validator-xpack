@@ -2,12 +2,28 @@
   "name": "@xpack-3rd-party/arm-cmsis-rtos-validator",
   "version": "1.0.0-5",
   "description": "A source code library with the Arm CMSIS RTOS validator",
+  "keywords": [
+    "xpack",
+    "c++",
+    "micro-os-plus",
+    "arm",
+    "cmsis",
+    "rtos",
+    "validator",
+    "test"
+  ],
   "license": "LICENSE.pdf",
   "author": {
     "name": "Liviu Ionescu",
     "email": "ilg@livius.net",
     "url": "https://github.com/ilg-ul"
   },
+  "contributors": [
+    {
+      "name": "Arm",
+      "url": "https://arm-software.github.io/CMSIS_5/RTOS/html/rtosValidation.html"
+    }
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/xpack-3rd-party/arm-cmsis-rtos-validator-xpack.git"
