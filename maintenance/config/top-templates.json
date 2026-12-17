@@ -1,6 +1,6 @@
 {
   "descriptiveName": "Arm CMSIS RTOS Validator",
-  "permalinkName": "arm-cmsis-rtos-validator",
+  "permalinkName": "arm-cmsis-rtos-validator-xpack",
   "preferredName": "Arm CMSIS RTOS Validator",
   "clangFormatPatterns": [],
   "githubActionsNodeVersions": [
