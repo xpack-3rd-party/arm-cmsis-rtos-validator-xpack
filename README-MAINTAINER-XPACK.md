@@ -74,6 +74,12 @@ and fix them; assign them to a milestone (like `1.0.0-6`).
 Update the `README-MAINTAINER-XPACK.md` file to reflect the changes
 related to the new version.
 
+### Update `CHANGELOG.md`
+
+- run `npm run update-changelog`, which adds to `CHANGELOG.md` the
+  commits more recent than the latest one already listed, as
+  `- <hash> <subject>` items, under a `## <date>` heading
+
 ### Update `CHANGELOG-XPACK.md`
 
 - open the `CHANGELOG-XPACK.md` file
