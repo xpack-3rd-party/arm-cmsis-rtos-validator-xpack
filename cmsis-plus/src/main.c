@@ -15,25 +15,11 @@
 #include <cmsis-plus/rtos/os-c-api.h>
 #include <cmsis-plus/diag/trace.h>
 
-#if defined(__APPLE__) || defined(__linux__)
-
-#include <signal.h>
-#include <unistd.h>
-
-void
-sigusr1_init (void);
-
-#endif
-
 int
 //os_main (int argc, char* argv[])
 os_main (int argc __attribute__ ((unused)),
          char* argv[] __attribute__ ((unused)))
 {
-#if defined(__APPLE__) || defined(__linux__)
-  sigusr1_init ();
-#endif
-
   return cmsis_rv ();
 }
 
@@ -60,68 +46,28 @@ ARM_CMSIS_VALIDATOR_IRQHandler (void)
 
 #elif defined(__APPLE__) || defined(__linux__)
 
+// The synthetic platforms have no interrupt controller; simulate the single
+// interrupt used by the validator, with the same semantics as the NVIC: a
+// request made while the interrupt is disabled, or while its handler is
+// active, remains pending, and is served when the interrupt is enabled, or
+// when the handler returns.
+//
+// The handler is called directly, in an interrupts critical section, and the
+// context switches it requests are delayed until the section ends, after the
+// handler returns. The RTOS may enable the interrupts while the handler is
+// active (the message queues do so while copying the messages), so a system
+// tick may request the interrupt again; the handler must not be re-entered.
+
+// Defined by the synthetic POSIX port; not zero while in handler mode.
 extern uint32_t signal_nesting;
 
-static sigset_t sigusr1_set;
+// Accessed only in interrupts critical sections.
+static bool is_irq_enabled;
+static bool is_irq_pending;
+static bool is_irq_active;
 
-void
-sigusr1_handler (int signum);
-
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wsign-conversion"
-
-void
-sigusr1_init (void)
-{
-  struct sigaction sa;
-  sigemptyset (&sa.sa_mask);
-  sigaddset (&sa.sa_mask, SIGALRM);
-#if defined(__APPLE__)
-  sa.__sigaction_u.__sa_handler = sigusr1_handler;
-#elif defined(__linux__)
-#pragma GCC diagnostic push
-#if defined(__clang__)
-#pragma clang diagnostic ignored "-Wdisabled-macro-expansion"
-#endif
-  sa.sa_handler = sigusr1_handler;
-#pragma GCC diagnostic pop
-#else
-#error Unsupported platform.
-#endif
-
-  // restart system on signal return
-  sa.sa_flags = SA_RESTART;
-  sigaction (SIGUSR1, &sa, NULL);
-
-  sigemptyset (&sigusr1_set);
-  sigaddset (&sigusr1_set, SIGUSR1);
-
-  sigprocmask (SIG_BLOCK, &sigusr1_set, NULL);
-}
-
-#pragma GCC diagnostic pop
-
-void
-sigusr1_handler (int signum)
-{
-  if (signum == SIGUSR1)
-    {
-      if (TST_IRQHandler != NULL)
-        {
-          signal_nesting++;
-          TST_IRQHandler ();
-          signal_nesting--;
-        }
-    }
-  else
-    {
-      char q = '?';
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-result"
-      write (2, &q, 1);
-#pragma GCC diagnostic pop
-    }
-}
+static void
+serve_irq (void);
 
 void
 NVIC_DisableIRQ (int i);
@@ -132,31 +78,63 @@ NVIC_EnableIRQ (int i);
 void
 NVIC_SetPendingIRQ (int i);
 
+// Must be called in an interrupts critical section.
+static void
+serve_irq (void)
+{
+  if (is_irq_active)
+    {
+      // Served by the loop below, after the active handler returns.
+      return;
+    }
+
+  while (is_irq_enabled && is_irq_pending)
+    {
+      is_irq_pending = false;
+
+      if (TST_IRQHandler != NULL)
+        {
+          is_irq_active = true;
+          signal_nesting++;
+
+          TST_IRQHandler ();
+
+          signal_nesting--;
+          is_irq_active = false;
+        }
+    }
+}
+
 void
 NVIC_DisableIRQ (int i __attribute__ ((unused)))
 {
-#if defined(TRACE)
-  // trace_printf ("%s()\n", __func__);
-#endif
-  sigprocmask (SIG_BLOCK, &sigusr1_set, NULL);
+  os_irq_state_t state = os_irq_critical_enter ();
+
+  is_irq_enabled = false;
+
+  os_irq_critical_exit (state);
 }
 
 void
 NVIC_EnableIRQ (int i __attribute__ ((unused)))
 {
-#if defined(TRACE)
-  // trace_printf ("%s()\n", __func__);
-#endif
-  sigprocmask (SIG_UNBLOCK, &sigusr1_set, NULL);
+  os_irq_state_t state = os_irq_critical_enter ();
+
+  is_irq_enabled = true;
+  serve_irq ();
+
+  os_irq_critical_exit (state);
 }
 
 void
 NVIC_SetPendingIRQ (int i __attribute__ ((unused)))
 {
-#if defined(TRACE)
-  // trace_printf ("%s()\n", __func__);
-#endif
-  kill (getpid (), SIGUSR1);
+  os_irq_state_t state = os_irq_critical_enter ();
+
+  is_irq_pending = true;
+  serve_irq ();
+
+  os_irq_critical_exit (state);
 }
 
 #endif
