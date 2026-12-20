@@ -104,7 +104,7 @@
 #endif
 
 #define OS_INCLUDE_RTOS_THREAD_PUBLIC_FLAGS_CLEAR
-#define OS_BOOL_RTOS_THREAD_IDLE_PRIORITY_BELOW_IDLE
+#define OS_BOOL_RTOS_THREAD_IDLE_PRIORITY_BELOW_IDLE (true)
 
 // ----------------------------------------------------------------------------
 
