@@ -59,7 +59,7 @@ Determine the upstream version (like `1.0.0`)
 
 Update the `package.json` file; add an extra digit in the
 pre-release field, and initially also add `.pre`,
-for example `1.0.0-6.pre`.
+for example `1.0.0-7.pre`.
 
 ### Fix possible open issues
 
@@ -67,7 +67,7 @@ Check GitHub issues and pull requests:
 
 - <https://github.com/xpack-3rd-party/arm-cmsis-rtos-validator-xpack/issues/>
 
-and fix them; assign them to a milestone (like `1.0.0-6`).
+and fix them; assign them to a milestone (like `1.0.0-7`).
 
 ### Regenerate `CMakeLists.txt`
 
@@ -87,7 +87,7 @@ related to the new version.
   `- <hash> <subject>` items, under a `## <date>` heading
 - open the `CHANGELOG-XPACK.md` file, and check if all previous fixed
   issues are in; edit the items if needed
-- commit with a message like _prepare v1.0.0-6_
+- commit with a message like _prepare v1.0.0-7_
 
 ### Push changes
 
@@ -103,7 +103,7 @@ related to the new version.
   `CMakeLists.txt`, `xcdl-package.jsonc`, and the `cmsis-plus/`,
   `Include/`, and `Source/` folders; if other files are listed, adjust
   `.npmignore`
-- `npm version 1.0.0-6`
+- `npm version 1.0.0-7`
 - the `postversion` npm script should push the branches and the tags
   to GitHub
 

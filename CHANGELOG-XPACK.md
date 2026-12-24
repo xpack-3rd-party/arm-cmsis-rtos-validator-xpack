@@ -6,8 +6,18 @@ Please check
 [GitHub](https://github.com/xpack-3rd-party/arm-cmsis-rtos-validator-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-20
+
+- db0daf4 define the idle priority option as true
+
+## 2026-12-18
+
+- b6ebca4 #1: simulate the interrupt without signals
+
 ## 2026-12-17
 
+- 89c50fc 1.0.0-6
+- cdae26f prepare v1.0.0-6
 - f035d68 update the maintainer notes
 - 6d33aed keep the change log in CHANGELOG-XPACK.md
 - a5ae26e update the maintainer notes and npm-pack
