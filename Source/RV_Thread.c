@@ -613,7 +613,12 @@ void TC_ThreadPriorityExec (void) {
     /* - Lower main thread priority to allow execution of test threads */
     ASSERT_TRUE (osThreadSetPriority (main_id, osPriorityIdle)        == osOK);
     ASSERT_TRUE (osThreadYield () == osOK);
-    
+
+    // [ILG]
+    // With time slicing, one yield does not guarantee that the thread
+    // with the same priority as this one has completed.
+    osDelay (10);
+
     /* - Check if threads were executed according to their priorities */
     for (i = 0; i < 7; i++) {
       ASSERT_TRUE (ExecArr[i] == inst[7 - 1 - i]);
