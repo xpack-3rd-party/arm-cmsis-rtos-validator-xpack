@@ -3,7 +3,7 @@
 # xcdl-package.jsonc
 #
 # This file is part of the µOS++ project (https://micro-os-plus.github.io/).
-# Copyright (c) 2021-2026 Liviu Ionescu. All rights reserved.
+# Copyright (c) 2021-2027 Liviu Ionescu. All rights reserved.
 #
 # Permission to use, copy, modify, and/or distribute this software for any
 # purpose is hereby granted, under the terms of the MIT license.
@@ -138,7 +138,7 @@ if (COMMAND xpack_display_target_lists)
 endif ()
 
 # -----------------------------------------------------------------------------
-# Alias.
+# Aliases.
 
 # Export an alias target using namespaced syntax (Project::Target). This is the
 # canonical pattern for consumption via target_link_libraries(), whether the
@@ -149,13 +149,23 @@ endif ()
 # read-only; properties must be set on the underlying target, not on the alias
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
+
+add_library (
+  xpack-3rd-party::arm-cmsis-rtos-validator-public ALIAS
+  xpack-3rd-party-arm-cmsis-rtos-validator-public-interface
+)
+message (
+  VERBOSE
+  "a> xpack-3rd-party::arm-cmsis-rtos-validator-public -> xpack-3rd-party-arm-cmsis-rtos-validator-public-interface"
+)
+
 add_library (
   xpack-3rd-party::arm-cmsis-rtos-validator ALIAS
   xpack-3rd-party-arm-cmsis-rtos-validator-interface
 )
 message (
   VERBOSE
-  "> xpack-3rd-party::arm-cmsis-rtos-validator -> xpack-3rd-party-arm-cmsis-rtos-validator-interface"
+  "a> xpack-3rd-party::arm-cmsis-rtos-validator -> xpack-3rd-party-arm-cmsis-rtos-validator-interface"
 )
 
 # -----------------------------------------------------------------------------
