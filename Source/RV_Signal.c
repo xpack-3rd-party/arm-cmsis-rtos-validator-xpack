@@ -361,9 +361,10 @@ void TC_SignalChildToParent (void) {
           uint32_t t_x = osKernelSysTick() - bg;
           ASSERT_TRUE (evt.status == osEventSignal);
 
-#if defined(__APPLE__) || defined(__linux__)
-          // On synthetic POSIX platforms the signals may be delayed and
-          // the timing is not guaranteed.
+#if defined(__APPLE__) || defined(__linux__) \
+    || defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEXM)
+          // On synthetic POSIX platforms, and on QEMU, the signals may be
+          // delayed and the timing is not guaranteed.
           if (t_min > t_x) {
               PRINT(("\n%s:%d %u > %u", __FILENAME__, __LINE__, t_min, t_x));
           }
@@ -387,9 +388,10 @@ void TC_SignalChildToParent (void) {
           uint32_t t_x = osKernelSysTick() - bg;
           ASSERT_TRUE (evt.status == osEventSignal);
 
-#if defined(__APPLE__) || defined(__linux__)
-          // On synthetic POSIX platforms the signals may be delayed and
-          // the timing is not guaranteed.
+#if defined(__APPLE__) || defined(__linux__) \
+    || defined(MICRO_OS_PLUS_DEVICE_QEMU_CORTEXM)
+          // On synthetic POSIX platforms, and on QEMU, the signals may be
+          // delayed and the timing is not guaranteed.
           if (t_min > t_x) {
               PRINT(("\n%s:%d %u > %u", __FILENAME__, __LINE__, t_min, t_x));
           }
